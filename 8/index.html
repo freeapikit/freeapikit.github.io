@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-page="8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyZero: free APIs you can use today</title>
+<meta name="description" content="A tested list of free APIs. Most need no key and no signup. Try each one on the page and copy the code.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="KeyZero: free APIs you can use today">
+<meta property="og:description" content="Most need no key and no signup. Try each one on the page and copy the code.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css?v=6207d163">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="../icon.svg" alt="" width="30" height="30">KeyZero</a>
+  <a class="btn small follow" target="_blank" rel="noopener">Follow&nbsp;<span data-account></span></a>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1><span data-total></span> free APIs you can use today</h1>
+      <p><b id="openCount"></b> of them need no key, no signup and no card. Test one here, copy the code, start building.</p>
+      <div class="actions"><a class="btn" href="#browse">Browse the list</a><button class="link" id="share" type="button">Share on X</button></div>
+    </div>
+    <div class="demo">
+      <div class="demo-head"><b id="demoName"></b><button class="btn small" id="demoBtn" type="button">Try another</button></div>
+      <code id="demoUrl"></code>
+      <p class="status" id="demoStatus" role="status"></p>
+      <pre class="out" id="demoOut" tabindex="0" aria-label="Live response"></pre>
+    </div>
+  </div>
+  <div id="browse" class="tools">
+    <label class="search"><span class="sr">Search APIs</span><input id="q" type="search" placeholder="Search weather, crypto, books…" autocomplete="off"></label>
+    <label class="check"><input id="openOnly" type="checkbox"> No key only</label>
+    <span id="count" role="status"></span>
+  </div>
+  <div id="cats" class="cats" role="group" aria-label="Category"></div>
+  <div id="list"></div>
+  <div id="empty" hidden><p>No API matches that.</p><button class="btn" id="clear" type="button">Clear search and filters</button></div>
+</main>
+<footer class="wrap">
+  <p>Tested on <span id="checked"></span>. Free limits and rules can change, and some APIs are for non-commercial use only, so read the docs before you launch. Keep any secret key on your server.</p>
+  <p>“Try it” sends a request from your browser straight to that API. KeyZero is independent and isn't linked to any of these services. Shared by <a data-account target="_blank" rel="noopener"></a>.</p>
+</footer>
+<script src="../apis.js?v=6eb7131a"></script>
+<script src="../app.js?v=c8808d8f"></script>
+</body>
+</html>
