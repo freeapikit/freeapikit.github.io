@@ -124,6 +124,9 @@
     fields, build,
     checked: "30 December 2026",
     gate: true, // false = the list is open to everyone
+    // Launch posts: when a person has one here, only that post unlocks their page.
+    // Example: imarun_chauhan: "https://x.com/imarun_chauhan/status/1234567890"
+    posts: {},
     // Page number = place in this list. Add new people at the end, then run: node build.js
     people: ["imarun_chauhan", "Krishnasagrawal", "BharukaShraddha", "Ai_Vaidehi", "aastha_mhaske", "dkare1009", "khushabu_27", "_Ai_Yash_", "Neha_Singh_Ai", "AI_Anamika", "eliana_usa", "SachinKumar_76"],
     apis: [

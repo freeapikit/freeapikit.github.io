@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=46ffd0ad">
+<link rel="stylesheet" href="style.css?v=7a0eaddf">
 </head>
 <body>
 <header class="top">
@@ -29,16 +29,17 @@
       <a href="#ideas">See six live apps first</a>
     </div>
     <form id="gate" class="gate" novalidate>
-      <h2>Two steps to unlock everything</h2>
+      <h2>Three steps to unlock everything</h2>
       <ol>
-        <li><div class="stepline"><b>Follow <span data-account></span></b><a class="btn small dark" id="gateFollow" target="_blank" rel="noopener">Follow on X</a></div></li>
-        <li><label for="post"><b>Paste a link to any post by <span data-account></span></b></label>
+        <li id="step1"><div class="stepline"><b>Follow <span data-account></span></b><a class="btn small dark" id="gateFollow" target="_blank" rel="noopener">Follow on X</a></div></li>
+        <li id="step2"><label for="post"><b><span id="postLabel">Paste a link to any post by </span><span data-account></span></b></label>
           <input id="post" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gateHelp gateError">
-          <p id="gateHelp"><a id="posts" target="_blank" rel="noopener">Open their posts</a>, tap Share on one, then Copy link.</p></li>
+          <p id="gateHelp"><a id="posts" target="_blank" rel="noopener">Open their posts</a>, tap Share, then Copy link.</p></li>
+        <li id="step3"><b>Repost that post</b></li>
       </ol>
       <p class="error" id="gateError" role="alert"></p>
-      <button class="btn wide" type="submit">Open all <span data-total></span> APIs</button>
-      <p class="fine">Only once in this browser. We never ask for your X password.</p>
+      <a class="btn wide" id="repost" href="#gate" target="_blank" rel="noopener">Repost and open the list</a>
+      <p class="fine">Only once in this browser. We never ask for your X password, and can’t see your X account.</p>
     </form>
     <noscript><p>Turn on JavaScript to use this page.</p></noscript>
   </div>
@@ -82,10 +83,10 @@
   <p>Send goes straight from your browser to that API. FreeAPIKit is independent and isn't linked to any of these services. Shared by <a data-account target="_blank" rel="noopener"></a>.</p>
 </footer>
 <div id="toast" role="status"></div>
-<script src="apis.js?v=62d7c159"></script>
+<script src="apis.js?v=ad2f95be"></script>
 <script src="json.js?v=1c5a845d"></script>
-<script src="app.js?v=a3517684"></script>
-<script src="ideas.js?v=918cb026"></script>
-<script src="gate.js?v=5ef327bc"></script>
+<script src="app.js?v=20aff312"></script>
+<script src="ideas.js?v=623432b7"></script>
+<script src="gate.js?v=7776ed1f"></script>
 </body>
 </html>

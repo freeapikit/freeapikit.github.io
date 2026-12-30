@@ -96,7 +96,7 @@
     let value = "";
     if (idea.input) {
       const input = el("input", { value: idea.input[1], autocomplete: "off", spellcheck: false }); input.setAttribute("aria-label", idea.input[0]); value = idea.input[1];
-      view.append(el("form", { className: "ask", onsubmit(e) { e.preventDefault(); if (input.value.trim()) run(input.value); else input.focus(); } }, input, el("button", { className: "btn small", textContent: "Go" })));
+      view.append(el("form", { className: "ask", onsubmit(e) { e.preventDefault(); if (!input.value.trim()) return input.focus(); window.BOARD.need(() => run(input.value)); } }, input, el("button", { className: "btn small", textContent: "Go" })));
     }
     view.append(note, out);
     const name = window.FREEAPIS.apis.find((a) => a.id === idea.api).name;

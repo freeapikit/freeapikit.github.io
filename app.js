@@ -149,8 +149,8 @@
   // Runs fn if the list is unlocked, otherwise points at the steps.
   function need(fn) {
     if (unlocked) return fn();
-    $("gate").scrollIntoView({ block: "center" }); toast("Do the two steps to unlock this");
-    $("gateFollow").focus({ preventScroll: true });
+    $("gate").scrollIntoView({ block: "center" }); toast("Do the three steps to unlock this");
+    ($("post").disabled ? $("gateFollow") : $("post")).focus({ preventScroll: true });
   }
   window.BOARD = {
     need, copy,
