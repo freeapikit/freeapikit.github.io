@@ -11,41 +11,73 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=cd18f79e">
+<link rel="stylesheet" href="../style.css?v=df8f9855">
 </head>
 <body>
-<header class="top wrap">
+<header class="top">
   <a class="brand" href="./"><img src="../icon.svg" alt="" width="30" height="30">FreeAPIKit</a>
-  <a class="btn small follow" target="_blank" rel="noopener">Follow&nbsp;<span data-account></span></a>
+  <button class="text" id="share" type="button">Share</button>
+  <a class="btn small follow" target="_blank" rel="noopener">Follow <span data-account></span></a>
 </header>
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <h1><span data-total></span> free APIs you can use today</h1>
-      <p><b id="openCount"></b> of them need no key, no signup and no card. Test one here, copy the code, start building.</p>
-      <div class="actions"><a class="btn" href="#browse">Browse the list</a><button class="link" id="share" type="button">Share on X</button></div>
+<main>
+  <div id="intro" class="intro">
+    <div class="lead">
+      <h1><span data-total></span> free APIs. Play with real JSON.</h1>
+      <p><b id="openCount"></b> need no key and no signup. Change the values, press Send, copy the code.</p>
+      <form id="gate" class="gate" novalidate>
+        <ol>
+          <li><div class="stepline"><b>Follow <span data-account></span></b><a class="btn small dark" id="gateFollow" target="_blank" rel="noopener">Follow on X</a></div></li>
+          <li><label for="post"><b>Paste a link to any post by <span data-account></span></b></label>
+            <input id="post" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gateHelp gateError">
+            <p id="gateHelp"><a id="posts" target="_blank" rel="noopener">Open their posts</a>, tap Share on one, then Copy link.</p></li>
+        </ol>
+        <p class="error" id="gateError" role="alert"></p>
+        <button class="btn wide" type="submit">Open all <span data-total></span> APIs</button>
+        <p class="fine">Only once in this browser. We never ask for your X password.</p>
+      </form>
+      <noscript><p>Turn on JavaScript to use this page.</p></noscript>
     </div>
-    <div class="demo">
-      <div class="demo-head"><b id="demoName"></b><button class="btn small" id="demoBtn" type="button">Try another</button></div>
+    <div class="console">
+      <div class="bar"><b id="demoName"></b><button class="btn small" id="demoBtn" type="button">Try another</button></div>
       <code id="demoUrl"></code>
       <p class="status" id="demoStatus" role="status"></p>
-      <pre class="out" id="demoOut" tabindex="0" aria-label="Live response"></pre>
+      <div class="tree" id="demoOut"></div>
+      <p class="tip">This is live. Tap a line to copy its path.</p>
     </div>
   </div>
-  <div id="browse" class="tools">
-    <label class="search"><span class="sr">Search APIs</span><input id="q" type="search" placeholder="Search weather, crypto, books…" autocomplete="off"></label>
-    <label class="check"><input id="openOnly" type="checkbox"> No key only</label>
-    <span id="count" role="status"></span>
+
+  <div id="board" class="board" hidden>
+    <aside>
+      <label class="sr" for="q">Search APIs</label><input id="q" type="search" placeholder="Search weather, crypto, books…" autocomplete="off">
+      <label class="sr" for="cat">Category</label><select id="cat"></select>
+      <div class="under"><label class="check"><input id="openOnly" type="checkbox"> No key only</label><span id="count" role="status"></span></div>
+      <button class="btn small wide" id="random" type="button">Surprise me</button>
+      <nav id="list" aria-label="APIs"></nav>
+    </aside>
+    <section class="play" aria-label="Playground">
+      <button class="text" id="back" type="button">← All APIs</button>
+      <div class="title"><div><h1 id="name"></h1><p id="what"></p></div><div class="links"><a id="docs" target="_blank" rel="noopener"></a><button class="text" id="shareApi" type="button">Share this API</button></div></div>
+      <form id="form" autocomplete="off"><div id="params" class="params"></div>
+        <div class="urlbar"><code id="url"></code><button class="btn" id="send" type="submit">Send</button></div></form>
+      <div id="answer" class="console">
+        <div class="bar"><p class="status" id="status" role="status"></p>
+          <div id="jsonTools" class="jsontools" hidden><input id="find" type="search" placeholder="Find in JSON" aria-label="Find in JSON"><button id="rawBtn" type="button" aria-pressed="false">Raw</button><button id="copyJson" type="button">Copy JSON</button><button id="saveJson" type="button">Download</button></div></div>
+        <div id="media" class="media"></div>
+        <div id="tree" class="tree"></div>
+      </div>
+      <div id="codeBox"><div class="langs"><div id="langs" role="group" aria-label="Code language"></div><button class="btn small dark" id="copyCode" type="button">Copy</button></div><pre id="code" tabindex="0"></pre></div>
+      <div id="keyBox" class="keybox" hidden><dl><dt>Free limit</dt><dd id="limit"></dd><dt>Sign up</dt><dd id="card"></dd></dl><a class="btn" id="getKey" target="_blank" rel="noopener">Get a free key</a><p>This one needs your own key, so it can't run here. Keep the key on your server.</p></div>
+    </section>
   </div>
-  <div id="cats" class="cats" role="group" aria-label="Category"></div>
-  <div id="list"></div>
-  <div id="empty" hidden><p>No API matches that.</p><button class="btn" id="clear" type="button">Clear search and filters</button></div>
 </main>
-<footer class="wrap">
-  <p>Tested on <span id="checked"></span>. Free limits and rules can change, and some APIs are for non-commercial use only, so read the docs before you launch. Keep any secret key on your server.</p>
-  <p>“Try it” sends a request from your browser straight to that API. FreeAPIKit is independent and isn't linked to any of these services. Shared by <a data-account target="_blank" rel="noopener"></a>.</p>
+<footer>
+  <p>Tested on <span id="checked"></span>. Limits and rules can change, and some APIs are for non-commercial use only, so read the docs before you launch.</p>
+  <p>Send goes straight from your browser to that API. FreeAPIKit is independent and isn't linked to any of these services. Shared by <a data-account target="_blank" rel="noopener"></a>.</p>
 </footer>
-<script src="../apis.js?v=3603dcd0"></script>
-<script src="../app.js?v=3ddf30b3"></script>
+<div id="toast" role="status"></div>
+<script src="../apis.js?v=62d7c159"></script>
+<script src="../json.js?v=1c5a845d"></script>
+<script src="../app.js?v=745a0560"></script>
+<script src="../gate.js?v=b2bc4d54"></script>
 </body>
 </html>
