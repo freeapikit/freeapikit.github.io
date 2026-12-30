@@ -110,5 +110,5 @@
       ...keyed.map(([name, cat, what, limit, card, key, docs]) => ({ name, cat, what, limit, card, key, docs, open: false }))
     ]
   };
-  if (typeof module !== "undefined") module.exports = data; else root.KEYZERO = data;
+  if (typeof module !== "undefined") module.exports = data; else root.FREEAPIS = data;
 })(this);

@@ -1,5 +1,5 @@
 (function () {
-  const { apis, people, checked } = window.KEYZERO;
+  const { apis, people, checked } = window.FREEAPIS;
   const $ = (s) => document.querySelector(s);
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const account = people[(Number(document.documentElement.dataset.page) || 1) - 1];

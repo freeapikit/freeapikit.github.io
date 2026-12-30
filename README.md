@@ -1,4 +1,4 @@
-# KeyZero
+# TheFreeAPIs
 A tested list of free APIs. Plain HTML, CSS and JavaScript, no server.
 
 - Edit the list in `apis.js`, then run `node build.js`.
