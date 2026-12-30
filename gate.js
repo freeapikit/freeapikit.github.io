@@ -24,7 +24,6 @@
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch {}
   if (!gate || saved) { root.BOARD.open(); return; }
-  root.BOARD.locked();
 
   let followed = false;
   $("post").placeholder = "https://x.com/" + account + "/status/…";

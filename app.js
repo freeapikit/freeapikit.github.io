@@ -11,7 +11,7 @@
   document.querySelectorAll("[data-account]").forEach((n) => { n.textContent = "@" + account; if (n.tagName === "A") n.href = follow; });
   document.querySelector(".follow").href = follow;
   document.querySelectorAll("[data-total]").forEach((n) => { n.textContent = apis.length; });
-  $("openCount").textContent = openApis.length;
+  document.querySelectorAll("[data-open]").forEach((n) => { n.textContent = openApis.length; });
   $("checked").textContent = checked;
 
   let toastTimer;
@@ -37,19 +37,9 @@
       : r.status === 429 ? "429: too many calls. Wait a minute and try again." : r.status === 404 ? "404: nothing found for these values." : `${r.status}: the API returned an error.`;
   }
 
-  /* Front page demo */
-  const picks = ["iss-tracker", "pokeapi", "frankfurter", "jokeapi", "open-meteo-forecast", "github", "studio-ghibli"].map((id) => apis.find((a) => a.id === id));
-  let turn = 0;
-  async function demo() {
-    const a = picks[turn++ % picks.length], mine = turn;
-    $("demoName").textContent = a.name; $("demoUrl").textContent = a.url;
-    $("demoStatus").className = "status"; $("demoStatus").textContent = "Calling…";
-    const r = await call(a.url);
-    if (mine !== turn) return;
-    report($("demoStatus"), r);
-    if ("json" in r) JSONVIEW.draw($("demoOut"), r.json, { onPath: copyPath }); else $("demoOut").replaceChildren();
-  }
-  $("demoBtn").addEventListener("click", demo);
+  /* Front page: every name, but tapping one leads to the unlock steps */
+  $("names").append(...[...new Set(apis.map((a) => a.cat))].map((c) => el("div", {}, el("h3", { textContent: c }),
+    ...apis.filter((a) => a.cat === c).map((a) => el("button", { type: "button", onclick: () => need() }, a.name)))));
 
   /* List */
   const state = { q: "", cat: "All", openOnly: false };
@@ -149,14 +139,28 @@
   $("share").addEventListener("click", share); $("shareApi").addEventListener("click", share);
 
   const linked = () => apis.find((a) => "#" + a.id === location.hash);
-  // gate.js calls one of these, depending on whether the list is unlocked.
+  let unlocked = false;
+  function show(view) {
+    dispatchEvent(new Event("viewchange"));
+    $("board").hidden = view !== "play"; $("ideas").hidden = view !== "ideas";
+    document.querySelectorAll("#views button").forEach((n) => n.setAttribute("aria-pressed", n.dataset.view === view));
+  }
+  document.querySelectorAll("#views button").forEach((n) => n.addEventListener("click", () => { show(n.dataset.view); scrollTo(0, 0); }));
+  // Runs fn if the list is unlocked, otherwise points at the steps.
+  function need(fn) {
+    if (unlocked) return fn();
+    $("gate").scrollIntoView({ block: "center" }); toast("Do the two steps to unlock this");
+    $("gateFollow").focus({ preventScroll: true });
+  }
   window.BOARD = {
-    locked: demo,
+    need, copy,
+    go(id) { show("play"); pick(apis.find((a) => a.id === id), true); scrollTo(0, 0); },
+    // gate.js calls this once the steps are done, or were done before.
     open() {
-      $("intro").hidden = true; $("board").hidden = false; turn++;
+      unlocked = true; $("intro").hidden = $("all").hidden = true; $("views").hidden = false; show("play");
       drawList();
       const a = linked(); pick(a || apis.find((x) => x.id === "pokeapi"), Boolean(a));
     }
   };
-  addEventListener("hashchange", () => { const a = linked(); if (a && !$("board").hidden && a !== now) pick(a, true); });
+  addEventListener("hashchange", () => { const a = linked(); if (a && unlocked && a !== now) (show("play"), pick(a, true)); });
 })();

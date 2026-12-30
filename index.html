@@ -11,40 +11,47 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=df8f9855">
+<link rel="stylesheet" href="style.css?v=46ffd0ad">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">FreeAPIKit</a>
+  <nav id="views" class="views" aria-label="View" hidden><button type="button" data-view="play">Playground</button><button type="button" data-view="ideas">Live apps</button></nav>
   <button class="text" id="share" type="button">Share</button>
   <a class="btn small follow" target="_blank" rel="noopener">Follow <span data-account></span></a>
 </header>
 <main>
   <div id="intro" class="intro">
     <div class="lead">
-      <h1><span data-total></span> free APIs. Play with real JSON.</h1>
-      <p><b id="openCount"></b> need no key and no signup. Change the values, press Send, copy the code.</p>
-      <form id="gate" class="gate" novalidate>
-        <ol>
-          <li><div class="stepline"><b>Follow <span data-account></span></b><a class="btn small dark" id="gateFollow" target="_blank" rel="noopener">Follow on X</a></div></li>
-          <li><label for="post"><b>Paste a link to any post by <span data-account></span></b></label>
-            <input id="post" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gateHelp gateError">
-            <p id="gateHelp"><a id="posts" target="_blank" rel="noopener">Open their posts</a>, tap Share on one, then Copy link.</p></li>
-        </ol>
-        <p class="error" id="gateError" role="alert"></p>
-        <button class="btn wide" type="submit">Open all <span data-total></span> APIs</button>
-        <p class="fine">Only once in this browser. We never ask for your X password.</p>
-      </form>
-      <noscript><p>Turn on JavaScript to use this page.</p></noscript>
+      <h1>Build something real with <span data-total></span> free APIs</h1>
+      <p>Songs, weather, money, news, space. <b data-open></b> of them need no key and no signup.</p>
+      <p>Unlock the full list, a live JSON playground, and prompts that make AI build the app for you.</p>
+      <a href="#ideas">See six live apps first</a>
     </div>
-    <div class="console">
-      <div class="bar"><b id="demoName"></b><button class="btn small" id="demoBtn" type="button">Try another</button></div>
-      <code id="demoUrl"></code>
-      <p class="status" id="demoStatus" role="status"></p>
-      <div class="tree" id="demoOut"></div>
-      <p class="tip">This is live. Tap a line to copy its path.</p>
-    </div>
+    <form id="gate" class="gate" novalidate>
+      <h2>Two steps to unlock everything</h2>
+      <ol>
+        <li><div class="stepline"><b>Follow <span data-account></span></b><a class="btn small dark" id="gateFollow" target="_blank" rel="noopener">Follow on X</a></div></li>
+        <li><label for="post"><b>Paste a link to any post by <span data-account></span></b></label>
+          <input id="post" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gateHelp gateError">
+          <p id="gateHelp"><a id="posts" target="_blank" rel="noopener">Open their posts</a>, tap Share on one, then Copy link.</p></li>
+      </ol>
+      <p class="error" id="gateError" role="alert"></p>
+      <button class="btn wide" type="submit">Open all <span data-total></span> APIs</button>
+      <p class="fine">Only once in this browser. We never ask for your X password.</p>
+    </form>
+    <noscript><p>Turn on JavaScript to use this page.</p></noscript>
   </div>
+
+  <section id="ideas" class="ideas" aria-labelledby="ideasTitle">
+    <h2 id="ideasTitle">Each of these runs on one free API. Try them.</h2>
+    <div id="ideaList"></div>
+  </section>
+
+  <section id="all" class="all" aria-labelledby="allTitle">
+    <h2 id="allTitle">All <span data-total></span>, free</h2>
+    <div id="names" class="names"></div>
+  </section>
 
   <div id="board" class="board" hidden>
     <aside>
@@ -77,7 +84,8 @@
 <div id="toast" role="status"></div>
 <script src="apis.js?v=62d7c159"></script>
 <script src="json.js?v=1c5a845d"></script>
-<script src="app.js?v=745a0560"></script>
-<script src="gate.js?v=b2bc4d54"></script>
+<script src="app.js?v=a3517684"></script>
+<script src="ideas.js?v=918cb026"></script>
+<script src="gate.js?v=5ef327bc"></script>
 </body>
 </html>
